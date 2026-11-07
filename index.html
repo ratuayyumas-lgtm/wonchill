@@ -44,7 +44,7 @@
     <!-- XLSX untuk Ekspor Excel -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&display=swap" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -177,6 +177,69 @@
         }
         @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
 
+/* ===== HERO 1: carousel wonton (gaya video 1) ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.hero1{position:relative;height:clamp(520px,78vh,640px);border-radius:40px;overflow:hidden;background:#edf2f4;touch-action:pan-y;user-select:none;cursor:grab}
+.hero1.drag{cursor:grabbing}
+.h1-top{position:absolute;inset:18px 20px auto;display:flex;justify-content:space-between;z-index:30;font:800 11px 'Plus Jakarta Sans',sans-serif;color:#1e1e1e}
+.pill{border:1px solid #1e1e1e33;border-radius:99px;padding:7px 14px;background:#fff9;display:flex;gap:8px;align-items:center;cursor:pointer;letter-spacing:.06em}
+.pill i{width:14px;height:14px;border-radius:50%;background:#e2451c}
+.h1-logo{position:absolute;left:50%;top:20px;transform:translateX(-50%);text-align:center;z-index:30;font:800 22px/1 'Bricolage Grotesque',sans-serif;color:#b3271f;pointer-events:none}
+.h1-logo small{display:block;font:600 9px 'Plus Jakarta Sans';letter-spacing:.2em;margin-top:3px}
+.h1-blob{position:absolute;left:50%;bottom:-18%;width:min(900px,108%);transform:translateX(-50%);pointer-events:none}
+.h1-blob text{font:800 64px 'Bricolage Grotesque',sans-serif;letter-spacing:6px;fill:#ff7a45}
+.h1-item{position:absolute;left:50%;top:46%;width:210px;margin:-150px 0 0 -105px;will-change:transform,filter;cursor:pointer}
+.frame{width:210px;height:290px;border-radius:105px 105px 30px 30px;overflow:hidden;border:5px solid #fff;box-shadow:0 34px 40px -14px #0005;background:#fff}
+.frame img,.h2-img img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.h1-cursor{position:absolute;left:0;top:0;z-index:40;pointer-events:none;background:#fff;border:1px solid #0002;border-radius:99px;padding:5px 11px;font:800 9px 'Plus Jakarta Sans';letter-spacing:.1em;opacity:0;transition:opacity .2s;white-space:nowrap}
+.h1-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:30;color:#fff;font:700 10px 'Plus Jakarta Sans';letter-spacing:.22em}
+/* ===== HERO 2: kipas custom (gaya video 2) ===== */
+.hero2{--bg:#e24a14;--la:#7d2208;--lb:#ff8a2b;--ti:#c6efe8;position:relative;height:clamp(580px,86vh,700px);border-radius:40px;overflow:hidden;background:var(--bg);transition:background .8s;color:#fff;touch-action:pan-y}
+.h2-leaves,.h2-ribbon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.la{fill:var(--la);transition:fill .8s}.lb{fill:var(--lb);transition:fill .8s}
+.h2-title{position:absolute;top:12%;left:0;right:0;text-align:center;font:800 clamp(60px,14vw,160px)/.85 'Bricolage Grotesque',sans-serif;font-stretch:75%;color:var(--ti);letter-spacing:-.02em;white-space:nowrap;z-index:2;transition:color .8s;pointer-events:none}
+.h2-title span{display:inline-block;animation:rise .85s var(--ease) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes rise{from{transform:translateY(70%) rotate(9deg);opacity:0}to{transform:none;opacity:1}}
+.h2-ribbon{z-index:3}
+.h2-ribbon path{fill:none;stroke:var(--ti);stroke-width:16;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 1.5s var(--ease) .1s forwards;transition:stroke .8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.h2-img{--w:clamp(170px,22vw,250px);position:absolute;left:50%;top:40%;width:var(--w);margin-left:calc(var(--w)/-2);aspect-ratio:3/4;z-index:4;border-radius:999px 999px 28px 28px;overflow:hidden;border:6px solid #fff4;box-shadow:0 40px 50px -16px #0007;background:#fff2;animation:pop .9s var(--ease) both,bob 5s ease-in-out .9s infinite}
+@keyframes pop{from{transform:translateY(-100px) scale(.8) rotate(-9deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{50%{transform:translateY(-12px) rotate(1.5deg)}}
+.deco{position:absolute;z-index:5;width:16px;height:16px;border-radius:5px;background:#7fc4ff;rotate:25deg;animation:bob 4s ease-in-out infinite}
+.h2-nav{position:absolute;inset:20px 24px auto;display:flex;justify-content:space-between;align-items:center;z-index:8;font:700 11px 'Plus Jakarta Sans',sans-serif}
+.h2-nav b{font:800 17px 'Bricolage Grotesque'}.h2-nav nav{display:flex;gap:22px;opacity:.85}
+.h2-num{position:absolute;left:24px;top:62px;z-index:8;font:800 42px/1 'Bricolage Grotesque'}.h2-num small{font-size:13px;opacity:.7}
+.h2-badge{position:absolute;left:24px;top:41%;width:92px;z-index:8;animation:spin 18s linear infinite}
+.h2-badge text{font:700 10px 'Plus Jakarta Sans';letter-spacing:2px;fill:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.h2-copy{position:absolute;left:24px;bottom:62px;z-index:8;max-width:290px}
+.h2-copy h4{font:800 24px/1.05 'Bricolage Grotesque';margin:4px 0 8px}
+.h2-chips{position:absolute;right:20px;top:42%;z-index:8;display:flex;flex-direction:column;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;background:#fff2;backdrop-filter:blur(8px);border:1px solid #fff4;border-radius:99px;padding:5px 16px 5px 5px;font:700 11px 'Plus Jakarta Sans';cursor:pointer;transition:background .2s}
+.chip:hover{background:#fff4}.chip img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.h2-pager{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:6px}
+.h2-pager button{width:28px;height:28px;border-radius:50%;border:1px solid #fff6;display:grid;place-items:center}
+.dt{width:7px;height:7px;border-radius:9px;background:#fff6;cursor:pointer;transition:.3s}.dt.on{width:22px;background:#fff}
+@media(max-width:768px){.h2-chips,.h2-badge,.h2-nav nav{display:none}.h2-copy{left:18px;right:18px;max-width:none;bottom:60px}.h2-copy h4{font-size:20px}.h2-img{top:34%}.h2-num{left:18px}.h1-item{top:44%}.h1-blob text{font-size:56px}}
+@media(prefers-reduced-motion:reduce){.hero2 *{animation-duration:.01s!important}}
+.hero1{perspective:1000px}
+.h2-leaves{transform:translate(calc(var(--ry,0)*-18px),calc(var(--rx,0)*-12px)) scale(1.08);transition:transform .25s}
+.h2-title{translate:calc(var(--ry,0)*10px) calc(var(--rx,0)*8px);transition:translate .25s,color .8s}
+.h2-img img{transform:perspective(700px) rotateY(calc(var(--ry,0)*16deg)) rotateX(calc(var(--rx,0)*-12deg)) scale(1.1);transition:transform .2s}
+.h2-fans{--D:clamp(165px,18vw,225px);position:absolute;left:50%;top:22%;width:0;z-index:4}
+.fan{position:absolute;left:0;top:0;width:var(--D);margin-left:calc(var(--D)/-2)}
+.fan-in{position:relative;width:100%}
+.fan-disc{box-sizing:border-box;width:var(--D);height:var(--D);border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 30px 40px -14px #0008;background:#fff3}
+.fan-handle{position:absolute;left:50%;top:calc(var(--D)*.8);width:calc(var(--D)*.27);margin-left:calc(var(--D)*-.135);filter:drop-shadow(0 10px 8px #0006)}
+.fan.m{z-index:3;rotate:-4deg;animation:pop .9s var(--ease) both,bob 5s ease-in-out .9s infinite}
+.fan.m .fan-in{transform:perspective(800px) rotateY(calc(var(--ry,0)*16deg)) rotateX(calc(var(--rx,0)*-10deg));transition:transform .2s}
+.fan.l,.fan.r{z-index:1;cursor:pointer;top:calc(var(--D)*.12);animation:fadeIn .8s both}
+.fan.l{transform:translateX(calc(var(--D)*-.8)) rotate(-13deg) scale(.76)}
+.fan.r{transform:translateX(calc(var(--D)*.8)) rotate(13deg) scale(.76)}
+.fan.l:hover,.fan.r:hover{filter:brightness(1.08)}
+@keyframes fadeIn{from{opacity:0}}
+@media(max-width:768px){.h2-fans{--D:130px;top:24%}.h1-blob text{font-size:50px}}
     </style>
 </head>
 <body class="bg-gradient-to-br from-brand-50 via-red-50/30 to-orange-50/20 text-gray-800 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -255,62 +318,47 @@
     <!-- Content Utama -->
     <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-12">
 
-        <!-- Kategori 1: Menu Wonton -->
-        <section id="wonton-menu" class="space-y-6">
-            <div class="flex items-center justify-between border-b border-brand-200/60 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="p-2 bg-brand-100 text-brand-600 rounded-xl">
-                        <i data-lucide="utensils" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="text-xl font-extrabold text-gray-900">Menu Spesial Wonton</h3>
-                </div>
-                <span class="text-xs font-bold px-3 py-1 bg-brand-50 text-brand-600 rounded-full border border-brand-200">Serba Rp 10.000</span>
-            </div>
-
-            <div class="wc-menu-tools">
-                <label class="wc-search-wrap">
-                    <i data-lucide="search"></i>
-                    <input id="wonton-search" class="wc-search" type="search" placeholder="Cari wonton favoritmu..." autocomplete="off" aria-label="Cari menu wonton">
-                </label>
-                <div class="wc-filters" role="group" aria-label="Filter menu wonton">
-                    <button type="button" class="wc-filter active" data-filter="all" onclick="setWontonFilter('all', this)">Semua Menu</button>
-                    <button type="button" class="wc-filter" data-filter="kukus" onclick="setWontonFilter('kukus', this)">Kukus</button>
-                    <button type="button" class="wc-filter" data-filter="goreng" onclick="setWontonFilter('goreng', this)">Goreng</button>
-                    <button type="button" class="wc-filter" data-filter="chili" onclick="setWontonFilter('chili', this)">Chili Oil</button>
+        <section id="wonton-menu" class="space-y-4">
+            <div class="flex items-end justify-between gap-4">
+                <div><p class="text-xs font-bold text-brand-600">Menu spesial</p><h3 class="text-3xl font-black tracking-tight text-gray-900">Wonton WonChill</h3></div>
+                <div class="flex gap-2">
+                    <button onclick="goWon(-1)" class="p-2.5 bg-white border border-gray-200 hover:bg-brand-50 rounded-full shadow-sm"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                    <button onclick="goWon(1)" class="p-2.5 bg-white border border-gray-200 hover:bg-brand-50 rounded-full shadow-sm"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5" id="wonton-products">
-                <!-- Di-render via JavaScript -->
+            <div class="hero1" id="h1">
+                <div class="h1-top"><div class="pill" id="h1-count">01 / 04</div><div class="pill" onclick="toggleCart()">KERANJANG <i></i></div></div>
+                <div class="h1-logo">WonChill<small>WONTON &amp; CHILI OIL</small></div>
+                <svg class="h1-blob" viewBox="0 0 1000 560"><defs><path id="ring" d="M500 430m-330 0a330 330 0 1 1 660 0a330 330 0 1 1-660 0"/><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c0302a"/><stop offset="1" stop-color="#8c1c1a"/></linearGradient></defs><path d="M0 560V400Q0 290 110 235L370 85Q500 20 630 85L890 235Q1000 290 1000 400V560Z" fill="url(#bg1)"/><g id="h1-ring"><text><textPath href="#ring" textLength="2073" lengthAdjust="spacing">PEDAS · GURIH · NIKMAT · PEDAS · GURIH · NIKMAT · </textPath></text></g></svg>
+                <div class="h1-cursor" id="h1-cur">LIHAT DETAIL</div>
+                <div class="h1-hint">GESER UNTUK MELIHAT MENU</div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-3xl border border-brand-100 p-4 shadow-sm">
+                <div><h4 id="h1-name" class="font-black text-lg text-gray-900"></h4><p id="h1-desc" class="text-xs text-gray-500 mt-0.5"></p></div>
+                <div class="flex items-center gap-3"><span id="h1-price" class="font-black text-brand-600 text-xl"></span><button id="h1-add" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-5 py-3 rounded-2xl text-xs shadow-md transition">Tambah ke keranjang</button></div>
             </div>
         </section>
 
-        <!-- Kategori 2: Kartu Katalog 15 Kipas Custom (Tanpa Numpuk di Dashboard) -->
-        <section class="space-y-6">
-            <div class="flex items-center justify-between border-b border-brand-200/60 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="p-2 bg-brand-100 text-brand-600 rounded-xl">
-                        <i data-lucide="fan" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-extrabold text-gray-900">Kipas Custom WonChill</h3>
-                        <p class="text-xs text-gray-500">Pilih model kipas estetik favoritmu secara mandiri!</p>
-                    </div>
+        <!-- BAGIAN 2: KIPAS CUSTOM (gaya video 2) -->
+        <section class="space-y-4">
+            <div><p class="text-xs font-bold text-brand-600">15 model pilihan</p><h3 class="text-3xl font-black tracking-tight text-gray-900">Kipas Custom</h3></div>
+            <div class="hero2" id="h2">
+                <svg class="h2-leaves" id="h2-leaves" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"></svg>
+                <div class="h2-title" id="h2-title"></div>
+                <svg class="h2-ribbon" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><path id="h2-rp" d="M-40 250C180 60 360 330 520 250S640 420 640 480 720 380 900 330 1120 250 1260 140"/></svg>
+                <div class="h2-fans" id="h2-img"></div>
+                <i class="deco" style="left:58%;top:52%"></i><i class="deco" style="left:36%;top:62%;animation-delay:-1.5s;width:11px;height:11px"></i><i class="deco" style="left:66%;top:70%;animation-delay:-2.5s;width:13px;height:13px"></i>
+                <div class="h2-nav"><b>WonChill co.</b><nav><span>menu</span><span>custom</span><span>kipas</span></nav><div class="pill" style="border-color:#fff6;background:#fff;color:#1e1e1e" onclick="toggleCart()">KERANJANG</div></div>
+                <div class="h2-num" id="h2-num"></div>
+                <svg class="h2-badge" viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#circ">CUSTOM FAN CO. · HANDMADE ·</textPath></text></svg>
+                <div class="h2-copy">
+                    <p class="text-[11px] font-bold opacity-80">— dibuat khusus untuk kamu</p>
+                    <h4 id="h2-tag"></h4>
+                    <p class="text-xs opacity-85 leading-relaxed" id="h2-desc"></p>
+                    <div class="flex items-center gap-3 mt-4"><button id="h2-add" class="bg-white text-gray-900 font-extrabold px-5 py-3 rounded-full text-xs shadow-xl">Pilih kipas ini +</button><b id="h2-price" class="text-xl font-black"></b></div>
                 </div>
-                <span class="text-xs font-bold px-3 py-1 bg-brand-50 text-brand-600 rounded-full border border-brand-200">15 Pilihan Model</span>
-            </div>
-
-            <div class="glass bg-white/90 p-5 rounded-3xl border border-brand-100 shadow-md flex flex-col sm:flex-row items-center gap-5 transition hover:shadow-lg">
-                <div class="w-28 h-28 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-600 shadow-inner flex-shrink-0">
-                    <i data-lucide="sparkles" class="w-12 h-12"></i>
-                </div>
-                <div class="flex-1 space-y-2 text-center sm:text-left">
-                    <span class="text-[10px] font-bold px-2.5 py-0.5 bg-brand-50 text-brand-600 rounded-full">Katalog Eksklusif</span>
-                    <h4 class="font-extrabold text-base text-gray-900">Koleksi 15 Model Kipas Custom WonChill</h4>
-                    <p class="text-xs text-gray-500 leading-relaxed">Mau pilih motif kipas sendiri sesuai selera? Buka katalog pop-up berisi 15 pilihan desain mentahan kami dan geser untuk melihat semuanya!</p>
-                    <button onclick="openFanCatalogModal()" class="mt-2 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center justify-center sm:justify-start gap-2 mx-auto sm:mx-0">
-                        <i data-lucide="eye" class="w-4 h-4"></i> Buka Katalog Geser (15 Model)
-                    </button>
-                </div>
+                <div class="h2-chips" id="h2-chips"></div>
+                <div class="h2-pager"><button onclick="showFan(fi-1)" aria-label="Sebelumnya"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><div class="flex items-center gap-1.5" id="h2-dots"></div><button onclick="showFan(fi+1)" aria-label="Berikutnya"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>
             </div>
         </section>
 
@@ -598,20 +646,30 @@
     <script>
         // Data Produk Wonton
         const wontonProducts = [
-            { id: 1, name: 'Wonton Kukus Original', price: 10000, img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=400', desc: 'Wonton lembut dikukus sempurna dengan isi ayam gurih dan bumbu rempah khas.' },
-            { id: 2, name: 'Wonton Kukus Chili Oil', price: 10000, img: 'wonton.jpeg', desc: 'Wonton kukus disiram chili oil pedas gurih meresap yang bikin nagih!' },
-            { id: 3, name: 'Wonton Goreng Original', price: 10000, img: 'wontongorengori.jpeg', desc: 'Wonton renyah krispi di luar, empuk dan juicy di dalam.' },
-            { id: 4, name: 'Wonton Goreng Chili Oil', price: 10000, img: 'wontongorengcili.jpeg', desc: 'Wonton goreng krispi dipadukan balutan chili oil spesial WonChill.' },
+            { id: 'won-1', name: 'Wonton Kukus Original', price: 10000, img: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=400', desc: 'Wonton lembut dikukus sempurna dengan isi ayam gurih dan bumbu rempah khas.' },
+            { id: 'won-2', name: 'Wonton Kukus Chili Oil', price: 10000, img: 'wonton.jpeg', desc: 'Wonton kukus disiram chili oil pedas gurih meresap yang bikin nagih!' },
+            { id: 'won-3', name: 'Wonton Goreng Original', price: 10000, img: 'wontongorengori.jpeg', desc: 'Wonton renyah krispi di luar, empuk dan juicy di dalam.' },
+            { id: 'won-4', name: 'Wonton Goreng Chili Oil', price: 10000, img: 'wontongorengcili.jpeg', desc: 'Wonton goreng krispi dipadukan balutan chili oil spesial WonChill.' },
         ];
 
+        // Ubah nama tampilan kipas di sini kalau mau (nama di keranjang tetap "Kipas Custom #n")
+        const fanWords = ['Certified Silly 🤪','Sweet & Juicy 🍒','It   Girl 💖','Boss Babe','Trust the Process 🍎','Warm & Cozy','Pretty in Green','Balance the Ledger 📊','Audit Queen','Audit Queen','Sent with Love 💌','Counting Money','Soft & Graceful','Coquette Little Lamb','Smart, Cute & Cozy'];
+        const fanTags = ['No thoughts, just vibes','100% Sweetheart','Main Character Energy ✨','Too Glam to Give a Damn','Everything happens for a reason'];
+        const themes = [
+            { bg: '#e24a14', la: '#7d2208', lb: '#ff8a2b', ti: '#c6efe8' },
+            { bg: '#d9a14e', la: '#3b2312', lb: '#f1c677', ti: '#c6efe8' },
+            { bg: '#b8531f', la: '#4a1f10', lb: '#f08a3c', ti: '#c6efe8' },
+            { bg: '#9c2f3c', la: '#3a0f19', lb: '#ff7a66', ti: '#ffe3c2' },
+            { bg: '#1e5a55', la: '#0b2b2a', lb: '#5fc0aa', ti: '#ffe3c2' },
+        ];
         // Data 15 Pilihan Kipas Custom Mentahan
         const fanProducts = Array.from({ length: 15 }, (_, index) => ({
             id: `fan-${index + 1}`,
             name: `Kipas Custom Model #${index + 1}`,
             price: 5000,
             img: `kipas${index + 1}.jpeg`, // Ganti dengan link foto mentahan kipas kamu
-            desc: `Model desain kipas custom estetik pilihan eksklusif #${index + 1} dari WonChill.`
-            
+            desc: `Model desain kipas custom estetik pilihan eksklusif #${index + 1} dari WonChill.`,
+            word: fanWords[index], tag: fanTags[index % 5], th: themes[index % 5]
         }));
 
         let cart = [];
@@ -913,7 +971,7 @@
 
         function saveOrderAndNotify(order) {
 
-            db.ref('transaksi').push(order);
+            if (db) db.ref('transaksi').push(order);
             salesHistory.unshift(order);
             localStorage.setItem('wonchill_sales_history', JSON.stringify(salesHistory));
             playNotificationSound();
@@ -1020,7 +1078,7 @@
 // 2. Cek Otomatis saat halaman dibuka dari link email
         window.addEventListener('DOMContentLoaded', () => {
     // Memastikan apakah URL saat ini adalah link sign-in dari email Firebase
-            if (firebase.auth().isSignInWithEmailLink(window.location.href)) {
+            if (typeof firebase !== 'undefined' && firebase.auth().isSignInWithEmailLink(window.location.href)) {
                 let email = window.localStorage.getItem('emailForSignIn');
                 if (!email) {
             // Jika dibuka di perangkat/browser berbeda, minta input email konfirmasi
@@ -1140,9 +1198,110 @@
             }
         }
 
+        // Placeholder otomatis kalau file gambar belum ada
+        const ph = (l, e) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb199"/><stop offset="1" stop-color="#e2451c"/></linearGradient></defs><rect width="300" height="400" fill="url(#g)"/><text x="150" y="215" font-size="90" text-anchor="middle">${e}</text><text x="150" y="290" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">${l}</text></svg>`);
+        const imgTag = (src, l, e) => `<img src="${src}" alt="${l}" draggable="false" onerror="this.onerror=null;this.src=ph('${l}','${e}')">`;
+        const fmt = n => 'Rp ' + n.toLocaleString('id-ID');
+
+        /* ===== HERO 1: CAROUSEL WONTON (drag, inertia, blur, tilt, melayang) ===== */
+        const h1 = document.getElementById('h1'), cur = document.getElementById('h1-cur'), ring = document.getElementById('h1-ring');
+        const nW = wontonProducts.length, wItems = [];
+        let pos = 0, target = 0, vel = 0, drag = false, lastX = 0, moved = 0, hov = false, sp = 240, curW = -1;
+
+        function goWon(d) { target = Math.round(target) + d; }
+        function setWon(i) {
+            const p = wontonProducts[i]; curW = i;
+            document.getElementById('h1-count').textContent = `${String(i + 1).padStart(2, '0')} / ${String(nW).padStart(2, '0')}`;
+            document.getElementById('h1-name').textContent = p.name;
+            document.getElementById('h1-desc').textContent = p.desc;
+            document.getElementById('h1-price').textContent = fmt(p.price);
+            document.getElementById('h1-add').onclick = () => addToCartById(p.id, false);
+        }
+        function initWon() {
+            wontonProducts.forEach((p, i) => { for (let k = -1; k <= 1; k++) {
+                const el = document.createElement('div'); el.className = 'h1-item';
+                el.innerHTML = `<div class="frame">${imgTag(p.img, p.name, '🥟')}</div>`;
+                h1.appendChild(el); wItems.push({ el, i, d: 0, k });
+            } });
+            const down = e => { drag = true; moved = 0; lastX = e.clientX; h1.classList.add('drag'); };
+            h1.addEventListener('pointerdown', down);
+            window.addEventListener('pointermove', e => {
+                if (drag) { const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); pos -= dx / sp; target = pos; vel = -dx / sp * 2; }
+                const r = h1.getBoundingClientRect(), inside = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+                hov = inside; cur.style.opacity = inside && e.pointerType === 'mouse' ? 1 : 0;
+                cur.style.transform = `translate(${e.clientX - r.left + 14}px,${e.clientY - r.top + 14}px)`;
+                cur.textContent = drag ? 'GESER' : 'LIHAT DETAIL';
+            });
+            window.addEventListener('pointerup', e => {
+                if (!drag) return; drag = false; h1.classList.remove('drag');
+                if (moved < 6) {
+                    const el = document.elementFromPoint(e.clientX, e.clientY), it = el && el.closest('.h1-item'), o = wItems.find(w => w.el === it);
+                    if (o) { if (Math.abs(o.d) < .5) { const p = wontonProducts[o.i]; openImageModal(p.name, p.img, fmt(p.price), p.desc, p.id, false); } else target = Math.round(pos + o.d); }
+                } else target = Math.round(pos + vel * 4);
+            });
+            h1.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); target += e.deltaX / 300; } }, { passive: false });
+            setInterval(() => { if (!hov && !drag) goWon(1); }, 4500);
+            requestAnimationFrame(loopWon);
+        }
+        function loopWon(t) {
+            if (!drag) { const d = target - pos; vel = d * .12; pos += vel; if (Math.abs(d) < .0005) { pos = target; vel = 0; } }
+            const W = h1.clientWidth, sc = W < 600 ? .78 : 1; sp = Math.min(Math.max(W * .25, 118), 250) * (W < 600 ? .9 : 1);
+            wItems.forEach(o => {
+                let d = o.i - pos; d = ((d % nW) + nW) % nW; if (d > nW / 2) d -= nW; d += o.k * nW; o.d = d;
+                const a = Math.abs(d);
+                if (a > 2.8) { o.el.style.display = 'none'; return; }
+                const y = Math.pow(a, 1.5) * 12 + Math.sin(t / 900 + o.i * 1.7 + o.k) * 7 - (a < .5 ? 12 : 0);
+                o.el.style.display = '';
+                o.el.style.transform = `perspective(1000px) translate3d(${d * sp}px,${y}px,${-a * 70}px) rotateY(${-d * 14}deg) rotate(${d * 9 + vel * 8}deg) scale(${(1 - Math.min(a, 2.4) * .17) * sc})`;
+                o.el.style.zIndex = 10 - Math.round(a * 2);
+                o.el.style.opacity = Math.min(1, (2.8 - a) * 1.4);
+                o.el.style.filter = `blur(${Math.min(Math.abs(vel) * 5, 7).toFixed(1)}px)`;
+            });
+            ring.setAttribute('transform', `rotate(${-pos * 90} 500 430)`);
+            const act = ((Math.round(pos) % nW) + nW) % nW; if (act !== curW) setWon(act);
+            requestAnimationFrame(loopWon);
+        }
+
+        /* ===== HERO 2: KIPAS CUSTOM (judul huruf naik, pita, tema warna) ===== */
+        let fi = 0, fTimer, fHov = false;
+        const h2 = document.getElementById('h2');
+        function initFan() {
+            let L = '<defs><symbol id="fr" viewBox="-60 -170 120 180">';
+            for (let i = 0; i < 9; i++) { const y = -i * 16, l = 50 - i * 3.2; L += `<path d="M0 ${y}Q${-l / 2} ${y - 14} ${-l} ${y - 6}Q${-l / 2} ${y} 0 ${y}ZM0 ${y}Q${l / 2} ${y - 14} ${l} ${y - 6}Q${l / 2} ${y} 0 ${y}Z"/>`; }
+            L += '<path d="M-2 10h4V-150h-4z"/></symbol></defs>';
+            [[-2,10,300,25,'la'],[8,72,340,-20,'lb'],[22,-5,260,160,'lb'],[40,88,300,200,'la'],[60,-8,280,-155,'la'],[75,78,330,30,'lb'],[92,5,300,-25,'la'],[98,62,340,170,'lb'],[50,32,240,100,'lb'],[30,48,220,-70,'la'],[85,38,230,60,'la'],[14,40,200,80,'la']]
+                .forEach(([x, y, s, r, c]) => { L += `<use href="#fr" class="${c}" width="${s * .67}" height="${s}" x="${-s * .33}" y="${-s}" transform="translate(${x * 12} ${y * 7}) rotate(${r})"/>`; });
+            document.getElementById('h2-leaves').innerHTML = L;
+            let sx = 0;
+            h2.addEventListener('pointerdown', e => sx = e.clientX);
+            h2.addEventListener('pointerup', e => { const dx = e.clientX - sx; if (Math.abs(dx) > 60) showFan(fi + (dx < 0 ? 1 : -1)); });
+            h2.addEventListener('pointermove', e => { const r = h2.getBoundingClientRect(); h2.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 2); h2.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * 2); });
+            h2.addEventListener('mouseenter', () => fHov = true); h2.addEventListener('mouseleave', () => fHov = false);
+            setInterval(() => { if (!fHov) showFan(fi + 1); }, 6000);
+            showFan(0);
+        }
+        const HANDLE = '<svg class="fan-handle" viewBox="0 0 60 190"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#25252b"/><stop offset=".45" stop-color="#5a5a64"/><stop offset="1" stop-color="#101012"/></linearGradient></defs><path fill="url(#hg)" fill-rule="evenodd" d="M12 0H48Q56 0 56 8V46Q56 54 48 56H40L38 150A18 18 0 1 1 22 150L20 56H12Q4 56 4 48V8Q4 0 12 0ZM30 159a7 7 0 1 0 .1 0Z"/></svg>';
+        const fanHTML = (g, c, idx) => `<div class="fan ${c}" ${c !== 'm' ? `onclick="showFan(${idx})"` : ''}><div class="fan-in"><div class="fan-disc">${imgTag(g.img, g.name, '✦')}</div>${HANDLE}</div></div>`;
+        function showFan(i) {
+            fi = (i + 15) % 15; const f = fanProducts[fi], t = f.th;
+            ['bg', 'la', 'lb', 'ti'].forEach(k => h2.style.setProperty('--' + k, t[k]));
+            document.getElementById('h2-title').innerHTML = [...f.word].map((c, k) => `<span style="--i:${k}">${c}</span>`).join('');
+            const L = (fi + 14) % 15, R = (fi + 1) % 15;
+            document.getElementById('h2-img').innerHTML = fanHTML(f, 'm', fi);
+            const rp = document.getElementById('h2-rp'); rp.style.animation = 'none'; void rp.getBoundingClientRect(); rp.style.animation = '';
+            document.getElementById('h2-num').innerHTML = `${String(fi + 1).padStart(2, '0')} <small>/ 15</small>`;
+            document.getElementById('h2-tag').textContent = f.tag;
+            document.getElementById('h2-desc').textContent = f.desc;
+            document.getElementById('h2-price').textContent = fmt(f.price);
+            document.getElementById('h2-add').onclick = () => addToCartById(f.id, true);
+            document.getElementById('h2-chips').innerHTML = [1, 2, 3, 4].map(k => { const g = fanProducts[(fi + k) % 15]; return `<div class="chip" onclick="showFan(${(fi + k) % 15})">${imgTag(g.img, g.name, '✦')}<span>${g.word}</span></div>`; }).join('');
+            document.getElementById('h2-dots').innerHTML = fanProducts.map((_, k) => `<div class="dt ${k === fi ? 'on' : ''}" onclick="showFan(${k})"></div>`).join('');
+        }
+
+        
         // Inisialisasi awal
-        renderProducts();
-        document.getElementById('wonton-search')?.addEventListener('input', renderProducts);
+        initWon();
+        initFan();
         lucide.createIcons();
         const firebaseConfig = {
         // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -1156,10 +1315,10 @@
           measurementId: "G-8VNDJK6XQN"
 
         };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
+        let db = null;
+        try { firebase.initializeApp(firebaseConfig); db = firebase.database(); } catch (e) { console.warn('Firebase tidak aktif', e); }
 
-        db.ref('transaksi').on('value', (snapshot) => {
+        if (db) db.ref('transaksi').on('value', (snapshot) => {
             const data = snapshot.val();
             if (data) {
                 // Mengambil data terbaru dari Firebase dan memperbarui rekap otomatis
