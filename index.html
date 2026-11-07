@@ -44,7 +44,7 @@
     <!-- XLSX untuk Ekspor Excel -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -197,7 +197,7 @@
 .hero2{--bg:#e24a14;--la:#7d2208;--lb:#ff8a2b;--ti:#c6efe8;position:relative;height:clamp(580px,86vh,700px);border-radius:40px;overflow:hidden;background:var(--bg);transition:background .8s;color:#fff;touch-action:pan-y}
 .h2-leaves,.h2-ribbon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .la{fill:var(--la);transition:fill .8s}.lb{fill:var(--lb);transition:fill .8s}
-.h2-title{position:absolute;top:12%;left:0;right:0;text-align:center;font:800 clamp(60px,14vw,160px)/.85 'Bricolage Grotesque',sans-serif;font-stretch:75%;color:var(--ti);letter-spacing:-.02em;white-space:nowrap;z-index:2;transition:color .8s;pointer-events:none}
+.h2-title{position:absolute;top:12%;left:0;right:0;text-align:center;font:800 clamp(88px,19vw,230px)/.85 'Bricolage Grotesque',sans-serif;font-stretch:75%;color:var(--ti);letter-spacing:-.02em;white-space:nowrap;z-index:2;transition:color .8s;pointer-events:none}
 .h2-title span{display:inline-block;animation:rise .85s var(--ease) both;animation-delay:calc(var(--i)*55ms)}
 @keyframes rise{from{transform:translateY(70%) rotate(9deg);opacity:0}to{transform:none;opacity:1}}
 .h2-ribbon{z-index:3}
@@ -240,6 +240,7 @@
 .fan.l:hover,.fan.r:hover{filter:brightness(1.08)}
 @keyframes fadeIn{from{opacity:0}}
 @media(max-width:768px){.h2-fans{--D:130px;top:24%}.h1-blob text{font-size:50px}}
+html{scroll-behavior:smooth}
     </style>
 </head>
 <body class="bg-gradient-to-br from-brand-50 via-red-50/30 to-orange-50/20 text-gray-800 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -318,7 +319,7 @@
     <!-- Content Utama -->
     <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full space-y-12">
 
-        <section id="wonton-menu" class="space-y-4">
+        <section id="wonton-menu" class="space-y-4 scroll-mt-24">
             <div class="flex items-end justify-between gap-4">
                 <div><p class="text-xs font-bold text-brand-600">Menu spesial</p><h3 class="text-3xl font-black tracking-tight text-gray-900">Wonton WonChill</h3></div>
                 <div class="flex gap-2">
@@ -340,7 +341,7 @@
         </section>
 
         <!-- BAGIAN 2: KIPAS CUSTOM (gaya video 2) -->
-        <section class="space-y-4">
+        <section id="kipas-custom" class="space-y-4 scroll-mt-24">
             <div><p class="text-xs font-bold text-brand-600">15 model pilihan</p><h3 class="text-3xl font-black tracking-tight text-gray-900">Kipas Custom</h3></div>
             <div class="hero2" id="h2">
                 <svg class="h2-leaves" id="h2-leaves" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"></svg>
@@ -362,6 +363,63 @@
             </div>
         </section>
 
+<!-- TENTANG PERUSAHAAN -->
+        <section id="tentang" class="scroll-mt-24 space-y-5">
+            <div><p class="text-xs font-bold text-brand-600">Tentang kami</p><h3 class="text-3xl font-black tracking-tight text-gray-900">Tentang WonChill</h3></div>
+            <div class="bg-white rounded-3xl border border-brand-100 p-6 md:p-8 shadow-sm grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
+                <div class="space-y-3 text-sm text-gray-600 leading-relaxed">
+                    <p><b class="text-gray-900">WonChill</b> adalah usaha kuliner wonton yang menyajikan wonton kukus dan goreng dengan pilihan rasa original maupun chili oil yang pedas gurih. Setiap porsi dibuat dari bahan segar dengan cita rasa khas dan harga yang bersahabat.</p>
+                    <p>Selain wonton, WonChill juga menyediakan kipas custom dengan belasan model desain pilihan, dan ada promo gratis kipas untuk belanja minimal Rp 30.000. Pemesanan bisa lewat web ini, dibayar via QRIS, di kasir, atau lewat WhatsApp.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-center text-xs font-bold text-gray-800">
+                    <div class="bg-brand-50 rounded-2xl p-4">🥟<br>Bahan segar</div><div class="bg-brand-50 rounded-2xl p-4">🌶️<br>Pedas gurih</div>
+                    <div class="bg-brand-50 rounded-2xl p-4">🪭<br>Kipas custom</div><div class="bg-brand-50 rounded-2xl p-4">🛵<br>Pesan antar</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPANY PROFILE -->
+        <section id="company-profile" class="scroll-mt-24">
+            <div class="relative overflow-hidden rounded-[2.5rem] bg-[#800000] text-white p-6 md:p-12">
+                <div class="absolute top-0 left-0 w-[36%] h-[30%] md:h-[38%] bg-[#9a9a94] rounded-br-[2.5rem]"></div>
+                <h2 class="relative z-10 font-black leading-[.92] tracking-tight text-5xl md:text-8xl" style="font-family:'Bricolage Grotesque',sans-serif;text-shadow:0 4px 18px #0006">Company<br>Profile <span class="font-normal text-6xl md:text-8xl align-middle" style="font-family:'Mrs Saint Delafield',cursive;letter-spacing:0">WonChill</span></h2>
+                <div class="relative z-10 grid md:grid-cols-2 gap-8 mt-12 md:mt-24">
+                    <div class="space-y-6 text-sm leading-relaxed">
+                        <div><h4 class="font-extrabold text-lg mb-1">Visi:</h4><p class="text-justify text-white/90">Menjadi usaha wonton yang terpercaya dan digemari masyarakat karena rasa yang lezat, kualitas yang terjaga, dan harga yang terjaga dan harga yang terjangkau.</p></div>
+                        <div><h4 class="font-extrabold text-lg mb-1">Misi:</h4><ul class="list-disc pl-5 space-y-1 text-white/90"><li>Menyajikan wonton dengan bahan segar dan cita rasa khas.</li><li>Menjaga kebersihan dan kualitas produk.</li><li>Menghadirkan variasi rasa yang sesuai selera konsumen.</li><li>Memasarkan produk melalui media sosial dan pesan-antar online.</li></ul></div>
+                        <div><h4 class="font-extrabold text-lg mb-2">Contact</h4><div class="space-y-2 text-white/90">
+                            <p class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4"></i>+62 8388214018</p>
+                            <p class="flex items-center gap-3"><i data-lucide="globe" class="w-4 h-4"></i>wonchill.netlify.app</p>
+                            <p class="flex items-center gap-3"><i data-lucide="at-sign" class="w-4 h-4"></i>@wonchill.co.id</p></div></div>
+                    </div>
+                    <div class="space-y-5">
+                        <div class="relative"><div class="absolute -left-3 top-3 w-full h-full rounded-3xl bg-white/20"></div><img src="wonton.jpeg" alt="Wonton WonChill" class="relative w-full h-64 md:h-72 object-cover rounded-3xl shadow-xl" onerror="this.onerror=null;this.src=ph('Wonton','🥟')"></div>
+                        <div class="relative ml-6"><div class="absolute -left-3 top-3 w-full h-full rounded-3xl bg-white/20"></div><img src="wontongorengori.jpeg" alt="Wonton goreng" class="relative w-full h-44 object-cover rounded-3xl shadow-xl" onerror="this.onerror=null;this.src=ph('Wonton','🥟')"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ULASAN PELANGGAN -->
+        <section id="ulasan" class="scroll-mt-24 space-y-5">
+            <div><p class="text-xs font-bold text-brand-600">Kata pembeli</p><h3 class="text-3xl font-black tracking-tight text-gray-900">Ulasan Pelanggan</h3></div>
+            <div class="grid gap-5 md:grid-cols-[330px_1fr] items-start">
+                <div class="space-y-4">
+                    <div id="rv-summary" class="bg-white rounded-3xl border border-brand-100 p-5 shadow-sm"></div>
+                    <div class="bg-white rounded-3xl border border-brand-100 p-5 shadow-sm space-y-3">
+                        <h4 class="font-extrabold text-gray-900">Tulis ulasanmu</h4>
+                        <input id="rv-name" maxlength="30" placeholder="Nama kamu" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-300">
+                        <select id="rv-product" class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white"><option>Wonton Kukus Original</option><option>Wonton Kukus Chili Oil</option><option>Wonton Goreng Original</option><option>Wonton Goreng Chili Oil</option><option>Kipas Custom</option></select>
+                        <div id="rv-stars" class="flex gap-1 text-3xl leading-none"></div>
+                        <textarea id="rv-text" rows="3" maxlength="400" placeholder="Ceritakan rasanya, porsinya, pengirimannya..." class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-300"></textarea>
+                        <div id="rv-prev" class="flex gap-2 flex-wrap"></div>
+                        <label class="flex items-center justify-center gap-2 border-2 border-dashed border-brand-200 text-brand-600 rounded-xl py-2.5 text-xs font-bold cursor-pointer hover:bg-brand-50"><i data-lucide="camera" class="w-4 h-4"></i>Tambah foto (maks. 3)<input type="file" accept="image/*" multiple class="hidden" onchange="pickPhotos(this)"></label>
+                        <button onclick="submitReview()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">Kirim ulasan</button>
+                    </div>
+                </div>
+                <div id="rv-list" class="space-y-3"></div>
+            </div>
+        </section>
     </main>
 
     <!-- Floating Cart Bar -->
@@ -383,9 +441,34 @@
     </div>
 
     <!-- Footer Rahasia (Ketuk 5x untuk buka Admin) -->
-    <footer onclick="triggerAdminSecret()" class="bg-white/80 border-t border-brand-100 py-6 text-center text-xs text-gray-400 cursor-pointer select-none mt-12">
-        <p>© WonChill - Pedas Gurih Nikmat. All rights reserved.</p>
-        <span class="text-[10px] text-gray-300 mt-0.5 block">Kasir</span>
+    <footer id="kontak" onclick="triggerAdminSecret()" class="bg-[#080d14] text-gray-300 mt-12 select-none">
+        <div class="max-w-5xl mx-auto px-4 pt-12 pb-6">
+            <div onclick="event.stopPropagation()" class="grid gap-10 sm:grid-cols-2 md:grid-cols-4 text-sm">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3"><div class="w-11 h-11 bg-brand-500 rounded-2xl grid place-items-center text-white"><i data-lucide="flame" class="w-6 h-6"></i></div><span class="text-2xl font-black tracking-tight text-brand-500" style="font-family:'Bricolage Grotesque',sans-serif">WONCHILL</span></div>
+                    <p class="text-gray-400 leading-relaxed">Wonton kukus &amp; goreng chili oil, plus kipas custom dalam satu brand.</p>
+                    <p class="font-extrabold text-brand-400" style="font-family:'Bricolage Grotesque',sans-serif">Pedas Gurih Nikmat.</p>
+                </div>
+                <div><h5 class="font-extrabold text-white mb-3">Navigasi</h5><ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Home</a></li><li><a href="#wonton-menu" class="hover:text-white transition">Menu Wonton</a></li><li><a href="#kipas-custom" class="hover:text-white transition">Kipas Custom</a></li><li><a href="#tentang" class="hover:text-white transition">Tentang Kami</a></li><li><a href="#company-profile" class="hover:text-white transition">Company Profile</a></li><li><a href="#ulasan" class="hover:text-white transition">Ulasan</a></li><li><a href="#kontak" class="hover:text-white transition">Kontak</a></li></ul></div>
+                <div><h5 class="font-extrabold text-white mb-3">Layanan</h5><ul class="space-y-2 text-gray-400"><li>Wonton Kukus</li><li>Wonton Goreng</li><li>Kipas Custom</li><li>Pesan Antar Online</li></ul></div>
+                <div><h5 class="font-extrabold text-white mb-3">Kontak</h5><ul class="space-y-3 text-gray-400">
+                    <li><a href="https://wa.me/628388214018" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><i data-lucide="message-circle" class="w-4 h-4"></i>WhatsApp</a></li>
+                    <li>
+  <a href="https://instagram.com/wonchill.co.id" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white">
+    <i data-lucide="at-sign" class="w-4 h-4"></i>Instagram @wonchill.co.id
+  </a>
+</li>
+<li>
+  <a href="https://wonchill.netlify.app" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white">
+    <i data-lucide="globe" class="w-4 h-4"></i>wonchill.netlify.app
+  </a>
+</li>
+            </div>
+            <div class="border-t border-white/10 mt-10 pt-5 text-center text-xs text-gray-500 cursor-pointer">
+                <p>© WonChill - Pedas Gurih Nikmat. All rights reserved.</p><span class="text-[10px] text-gray-600 mt-0.5 block">Kasir</span>
+            </div>
+        </div>
     </footer>
 
     <!-- Modal Detail Image Wonton (Pop-Up Zoom ala GoFood) -->
@@ -1299,9 +1382,62 @@
         }
 
         
+        // ===== ULASAN PELANGGAN (Firebase 'reviews', cadangan localStorage) =====
+        let reviews = [], rvStar = 0, rvPhotos = [], lastAdmin = false;
+        const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+        function loadReviews() {
+            try { reviews = JSON.parse(localStorage.getItem('wonchill_reviews')) || []; } catch (e) { reviews = []; }
+            renderReviews();
+            if (db) db.ref('reviews').on('value', sn => { const v = sn.val() || {}; reviews = Object.entries(v).map(([k, r]) => ({ ...r, key: k })); renderReviews(); }, () => { });
+        }
+        function drawStars() {
+            document.getElementById('rv-stars').innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" onclick="rvStar=${n};drawStars()" class="${n <= rvStar ? 'text-amber-400' : 'text-gray-300'} hover:scale-110 transition" aria-label="${n} bintang">★</button>`).join('');
+        }
+        function shrink(file) {
+            return new Promise(res => { const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => {
+                const k = Math.min(1, 640 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k;
+                c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .7)); }; im.src = fr.result; }; fr.readAsDataURL(file); });
+        }
+        async function pickPhotos(inp) {
+            for (const f of [...inp.files]) { if (rvPhotos.length >= 3) break; if (f.type.startsWith('image/')) rvPhotos.push(await shrink(f)); }
+            inp.value = ''; drawPrev();
+        }
+        function drawPrev() {
+            document.getElementById('rv-prev').innerHTML = rvPhotos.map((p, i) => `<div class="relative"><img src="${p}" class="w-16 h-16 object-cover rounded-xl"><button type="button" onclick="rvPhotos.splice(${i},1);drawPrev()" class="absolute -top-1.5 -right-1.5 bg-black/70 text-white w-5 h-5 rounded-full text-xs leading-none">×</button></div>`).join('');
+        }
+        async function submitReview() {
+            const name = document.getElementById('rv-name').value.trim(), text = document.getElementById('rv-text').value.trim(), product = document.getElementById('rv-product').value;
+            if (!name) return alert('Isi nama kamu dulu ya.');
+            if (!rvStar) return alert('Pilih jumlah bintang dulu ya.');
+            if (text.length < 5) return alert('Tulis ulasan minimal beberapa kata ya.');
+            const r = { name, product, rating: rvStar, text, photos: rvPhotos, date: Date.now() };
+            try { if (!db) throw 0; await db.ref('reviews').push(r); }
+            catch (e) { reviews.unshift(r); try { localStorage.setItem('wonchill_reviews', JSON.stringify(reviews.filter(x => !x.key))); } catch (e2) { } renderReviews(); alert('Ulasan tersimpan di perangkat ini saja (server belum bisa dihubungi).'); }
+            rvStar = 0; rvPhotos = []; ['rv-name', 'rv-text'].forEach(i => document.getElementById(i).value = ''); drawStars(); drawPrev();
+            alert('Terima kasih atas ulasanmu! 🧡');
+        }
+        function viewPhoto(src) {
+            const o = document.createElement('div'); o.className = 'fixed inset-0 bg-black/85 z-[70] flex items-center justify-center p-4 cursor-zoom-out';
+            o.onclick = () => o.remove(); o.innerHTML = `<img src="${src}" class="max-w-full max-h-full rounded-2xl">`; document.body.appendChild(o);
+        }
+        function delReview(k) { if (!isAdminLoggedIn) return; if (confirm('Hapus ulasan ini?') && db) db.ref('reviews/' + k).remove(); }
+        function renderReviews() {
+            const list = [...reviews].sort((a, b) => b.date - a.date), n = list.length, avg = n ? list.reduce((t, r) => t + r.rating, 0) / n : 0;
+            document.getElementById('rv-summary').innerHTML = `<div class="flex items-center gap-4"><div class="text-5xl font-black text-gray-900">${n ? avg.toFixed(1) : '–'}</div><div><div class="text-amber-400 text-xl leading-none">${stars(Math.round(avg))}</div><p class="text-xs text-gray-500 mt-1">${n} ulasan</p></div></div>` +
+                `<div class="mt-4 space-y-1.5">${[5, 4, 3, 2, 1].map(s => { const c = list.filter(r => r.rating === s).length; return `<div class="flex items-center gap-2 text-xs text-gray-500"><span class="w-3">${s}</span><div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-amber-400" style="width:${n ? c / n * 100 : 0}%"></div></div><span class="w-5 text-right">${c}</span></div>`; }).join('')}</div>`;
+            document.getElementById('rv-list').innerHTML = n ? list.map(r => `<div class="bg-white rounded-3xl border border-brand-100 p-4 shadow-sm"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-brand-500 text-white font-black grid place-items-center">${esc(r.name[0] || '?').toUpperCase()}</div><div class="flex-1 min-w-0"><p class="font-bold text-sm text-gray-900 truncate">${esc(r.name)}</p><p class="text-[11px] text-gray-400">${new Date(r.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })} · ${esc(r.product || '')}</p></div><span class="text-amber-400 text-sm">${stars(r.rating)}</span></div>` +
+                `<p class="text-sm text-gray-700 mt-3 leading-relaxed">${esc(r.text)}</p>` +
+                `${(r.photos || []).length ? `<div class="flex gap-2 mt-3 flex-wrap">${r.photos.filter(p => String(p).startsWith('data:image/')).map(p => `<img src="${p}" onclick="viewPhoto(this.src)" class="w-20 h-20 object-cover rounded-xl cursor-zoom-in">`).join('')}</div>` : ''}` +
+                `${isAdminLoggedIn && r.key ? `<button onclick="delReview('${esc(r.key)}')" class="text-[11px] text-red-500 mt-2">Hapus (admin)</button>` : ''}</div>`).join('')
+                : '<div class="bg-white rounded-3xl border border-dashed border-brand-200 p-8 text-center text-sm text-gray-500">Belum ada ulasan. Jadilah yang pertama memberi ulasan! 🥟</div>';
+        }
+        setInterval(() => { if (isAdminLoggedIn !== lastAdmin) { lastAdmin = isAdminLoggedIn; renderReviews(); } }, 1500);
+
         // Inisialisasi awal
         initWon();
         initFan();
+        drawStars();
         lucide.createIcons();
         const firebaseConfig = {
         // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -1317,6 +1453,7 @@
         };
         let db = null;
         try { firebase.initializeApp(firebaseConfig); db = firebase.database(); } catch (e) { console.warn('Firebase tidak aktif', e); }
+        loadReviews();
 
         if (db) db.ref('transaksi').on('value', (snapshot) => {
             const data = snapshot.val();
