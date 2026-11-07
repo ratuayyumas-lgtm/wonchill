@@ -463,7 +463,7 @@ html{scroll-behavior:smooth}
   <a href="https://wonchill.netlify.app" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white">
     <i data-lucide="globe" class="w-4 h-4"></i>wonchill.netlify.app
   </a>
-</li>
+</li></ul></div>
             </div>
             <div class="border-t border-white/10 mt-10 pt-5 text-center text-xs text-gray-500 cursor-pointer">
                 <p>© WonChill - Pedas Gurih Nikmat. All rights reserved.</p><span class="text-[10px] text-gray-600 mt-0.5 block">Kasir</span>
@@ -763,14 +763,16 @@ html{scroll-behavior:smooth}
         let pendingOrder = null;
 
         
-        let secretClickCount = 0;
+        let secretClickCount = 0, secretTimer;
         function triggerAdminSecret() {
             secretClickCount++;
+            clearTimeout(secretTimer);
             if (secretClickCount >= 5) {
                 secretClickCount = 0;
                 openAdminPortal();
+                return;
             }
-            setTimeout(() => { secretClickCount = 0; }, 3000);
+            secretTimer = setTimeout(() => { secretClickCount = 0; }, 3000);
         }
 
         // Filter menu tambahan; tidak mengubah data maupun harga produk.
