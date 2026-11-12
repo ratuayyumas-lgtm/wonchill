@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WonChill - Order Online & POS System</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -38,7 +38,7 @@
         }
     </script>
 
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.460.0"></script>
     <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <!-- XLSX untuk Ekspor Excel -->
@@ -1147,6 +1147,7 @@ html{scroll-behavior:smooth}
                 handleCodeInApp: true,
     };
 
+            if (!isOwner(email)) { alert('Email ini tidak terdaftar sebagai pemilik WonChill.'); return; }
             firebase.auth().sendSignInLinkToEmail(email, actionCodeSettings)
                 .then(() => {
             // Simpan email ke localStorage supaya tidak perlu mengetik ulang saat membuka link di browser yang sama
@@ -1173,6 +1174,8 @@ html{scroll-behavior:smooth}
                 firebase.auth().signInWithEmailLink(email, window.location.href)
                     .then((result) => {
                         window.localStorage.removeItem('emailForSignIn');
+                        if (!isOwner(result.user.email)) { firebase.auth().signOut(); alert('Akses ditolak: bukan akun pemilik.'); history.replaceState(null, '', location.pathname); return; }
+                        history.replaceState(null, '', location.pathname);
                         isAdminLoggedIn = true;
                         alert("Login Berhasil! Selamat datang kembali.");
                         showAdminDashboard();
@@ -1192,8 +1195,16 @@ html{scroll-behavior:smooth}
             document.getElementById('admin-dashboard-modal').classList.add('hidden');
         }
 
+        const OWNER_EMAILS = ['ratuayyumas@gmail.com']; // <- hanya email ini yang boleh buka rekap
+        const isOwner = e => OWNER_EMAILS.includes(String(e || '').trim().toLowerCase());
+        const xs = v => typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v; // cegah formula Excel berbahaya
+        function cleanOrders(a) {
+            return (Array.isArray(a) ? a : []).filter(o => o && typeof o === 'object' && Array.isArray(o.items) && Number.isFinite(o.total) && o.total >= 0 && o.total < 1e8)
+                .map(o => ({ id: String(o.id || '').slice(0, 40), timestamp: o.timestamp, dateStr: String(o.dateStr || '').slice(0, 40), customerName: String(o.customerName || '').slice(0, 60), note: String(o.note || '').slice(0, 200), paymentMethod: String(o.paymentMethod || '').slice(0, 20), total: o.total,
+                    items: o.items.filter(i => i && Number.isFinite(i.qty) && Number.isFinite(i.price)).map(i => ({ name: String(i.name || '').slice(0, 60), qty: i.qty, price: i.price })) }));
+        }
         function renderSalesHistory() {
-            salesHistory = JSON.parse(localStorage.getItem('wonchill_sales_history')) || [];
+            try { salesHistory = cleanOrders(JSON.parse(localStorage.getItem('wonchill_sales_history'))); } catch (e) { salesHistory = []; }
             const filterDate = document.getElementById('filter-date').value;
             const tbody = document.getElementById('sales-table-body');
             
@@ -1218,13 +1229,13 @@ html{scroll-behavior:smooth}
 
             tbody.innerHTML = filtered.map(s => `
                 <tr class="hover:bg-gray-50 transition">
-                    <td class="p-3 whitespace-nowrap text-gray-500">${s.dateStr}</td>
-                    <td class="p-3"><strong class="text-gray-900">${s.customerName}</strong><br><span class="text-[10px] text-gray-400">${s.note}</span></td>
-                    <td class="p-3"><span class="px-2 py-0.5 bg-brand-50 text-brand-700 border border-brand-200 rounded text-[10px] font-extrabold">${s.paymentMethod}</span></td>
-                    <td class="p-3 text-gray-700">${s.items.map(i => `${i.name} (${i.qty}x)`).join(', ')}</td>
+                    <td class="p-3 whitespace-nowrap text-gray-500">${esc(s.dateStr)}</td>
+                    <td class="p-3"><strong class="text-gray-900">${esc(s.customerName)}</strong><br><span class="text-[10px] text-gray-400">${esc(s.note)}</span></td>
+                    <td class="p-3"><span class="px-2 py-0.5 bg-brand-50 text-brand-700 border border-brand-200 rounded text-[10px] font-extrabold">${esc(s.paymentMethod)}</span></td>
+                    <td class="p-3 text-gray-700">${s.items.map(i => `${esc(i.name)} (${i.qty}x)`).join(', ')}</td>
                     <td class="p-3 font-extrabold text-brand-600">Rp ${s.total.toLocaleString('id-ID')}</td>
                     <td class="p-3 text-center">
-                        <button onclick="printReceiptForOrder('${s.id}')" class="p-1.5 bg-gray-100 hover:bg-brand-500 hover:text-white text-gray-700 rounded-lg transition" title="Cetak Struk">
+                        <button data-id="${esc(s.id)}" onclick="printReceiptForOrder(this.dataset.id)" class="p-1.5 bg-gray-100 hover:bg-brand-500 hover:text-white text-gray-700 rounded-lg transition" title="Cetak Struk">
                             <i data-lucide="printer" class="w-4 h-4"></i>
                         </button>
                     </td>
@@ -1244,7 +1255,7 @@ html{scroll-behavior:smooth}
             const itemsContainer = document.getElementById('rec-items');
             itemsContainer.innerHTML = order.items.map(item => `
                 <div style="display: flex; justify-content: space-between; margin: 2px 0;">
-                    <span>${item.qty}x ${item.name}</span>
+                    <span>${item.qty}x ${esc(item.name)}</span>
                     <span>Rp ${(item.price * item.qty).toLocaleString('id-ID')}</span>
                 </div>
             `).join('');
@@ -1260,12 +1271,12 @@ html{scroll-behavior:smooth}
             }
 
             const dataToExport = salesHistory.map(s => ({
-                'ID Transaksi': s.id,
+                'ID Transaksi': xs(s.id),
                 'Tanggal': s.dateStr,
-                'Nama Pemesan': s.customerName,
-                'Catatan/Meja': s.note,
+                'Nama Pemesan': xs(s.customerName),
+                'Catatan/Meja': xs(s.note),
                 'Metode Pembayaran': s.paymentMethod,
-                'Detail Item': s.items.map(i => `${i.name} x${i.qty}`).join('; '),
+                'Detail Item': xs(s.items.map(i => `${i.name} x${i.qty}`).join('; ')),
                 'Total Pembayaran (Rp)': s.total
             }));
 
@@ -1457,11 +1468,14 @@ html{scroll-behavior:smooth}
         try { firebase.initializeApp(firebaseConfig); db = firebase.database(); } catch (e) { console.warn('Firebase tidak aktif', e); }
         loadReviews();
 
-        if (db) db.ref('transaksi').on('value', (snapshot) => {
+        let salesListening = false;
+        function startSalesListener() {
+        if (!db || salesListening) return; salesListening = true;
+        db.ref('transaksi').on('value', (snapshot) => {
             const data = snapshot.val();
             if (data) {
                 // Mengambil data terbaru dari Firebase dan memperbarui rekap otomatis
-                salesHistory = Object.values(data).reverse();
+                salesHistory = cleanOrders(Object.values(data)).reverse();
                 localStorage.setItem('wonchill_sales_history', JSON.stringify(salesHistory));
             } else {
                 salesHistory = [];
@@ -1472,7 +1486,9 @@ html{scroll-behavior:smooth}
             if (adminModal && !adminModal.classList.contains('hidden')) {
                 renderSalesHistory();
             }
-        });
+        }, () => { salesListening = false; });
+        }
+        try { firebase.auth().onAuthStateChanged(u => { if (!u) return; if (isOwner(u.email)) { isAdminLoggedIn = true; startSalesListener(); } else { firebase.auth().signOut(); } }); } catch (e) { }
     </script>
 </body>
 </html>
